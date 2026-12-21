@@ -22,3 +22,6 @@
 
 # rustc will dump stack traces when hitting an internal compiler error to PWD
 rustc-ice-*.txt
+
+# Personal Vietnamese playbook (kept locally, not published to the English repo)
+docs/*.vi.md
