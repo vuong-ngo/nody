@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to `nody` will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+- Rust project foundation (`Cargo.toml` metadata and strict `[lints]`, `rust-toolchain.toml`, `rustfmt.toml`, `src/lib.rs` + `src/main.rs` split, and committed `Cargo.lock`).
+- Lean GitHub Actions CI/CD workflows (`.github/workflows/ci.yml` and `.github/workflows/release.yml`) and weekly Dependabot updates.
+- GitHub Issue templates, Pull Request template, and `CONTRIBUTING.md` guidelines.
