@@ -1,6 +1,6 @@
 # Contributing to `nody`
 
-Thank you for your interest in contributing! This project follows **GitHub Flow** and **Conventional Commits** to keep history clean and changes easy to review.
+Thank you for your interest in contributing! This project follows **GitHub Flow** and **Conventional Commits** to keep history clean and changes easy to review. See [docs/development.md](docs/development.md) for the complete repository rules, CI/CD details, and release workflow.
 
 ## Branching Workflow
 

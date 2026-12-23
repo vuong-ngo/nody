@@ -22,7 +22,11 @@ cargo test --locked --all-features
 cargo build --release --locked
 ```
 
-## Contributing & Changes
+## Documentation
+- [Documentation Index](docs/README.md)
+- [Architecture](docs/architecture.md)
+- [Development & Workflow Rules](docs/development.md)
+- [Architecture Decisions](docs/decisions/README.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 
