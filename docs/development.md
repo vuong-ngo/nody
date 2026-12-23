@@ -44,7 +44,19 @@ Examples:
 
 ---
 
-## 3. Standard Issue-to-Merge Loop
+## 3. Code Organization & File Conventions
+
+- **Strict separation of core code and tests:**
+  - `src/` contains production code only — do not add inline `#[cfg(test)]` blocks inside `src/`.
+  - All test suites live under `tests/`, grouped by domain (e.g., `tests/cli.rs`, `tests/loader.rs`, `tests/error.rs`, `tests/app.rs`, and `tests/fixtures/`).
+- **Standard Rust file header:** Every `.rs` file in `src/` and `tests/` must begin with a concise module doc header stating its relative path and purpose (wrapped at 100 columns):
+  - Line 1: `//! File: \`<relative-path>\``
+  - Line 2+: `//! Description: <concise responsibility summary>`
+- **Quality invariants:** Zero `unsafe` code (`unsafe_code = "forbid"`), zero Clippy warnings under `-D warnings`, and clean `rustdoc` output.
+
+---
+
+## 4. Standard Issue-to-Merge Loop
 
 1. Pick or open one focused **GitHub Issue** (attached to the active Milestone, e.g. `v0.1.0`).
 2. Sync `main` and create a branch:
@@ -68,7 +80,7 @@ Examples:
 
 ---
 
-## 4. CI/CD Pipelines
+## 5. CI/CD Pipelines
 
 - **`.github/workflows/ci.yml` (`CI`):** Runs on pushes to `main`, pull requests, and manual dispatch. Enforces `rustfmt`, `clippy --locked -D warnings`, `cargo test --locked --all-features` (unit, integration, and doctests), and `cargo build --release --locked`.
 - **`.github/workflows/release.yml` (`Release`):** Triggered only when pushing a SemVer tag (`v*.*.*`). Verifies the tag matches `Cargo.toml`, reruns checks, builds Linux/macOS/Windows release archives, generates `SHA256SUMS.txt`, and publishes a GitHub Release.
@@ -76,7 +88,7 @@ Examples:
 
 ---
 
-## 5. Release Checklist
+## 6. Release Checklist
 
 1. Ensure all issues in the target Milestone are closed.
 2. Confirm `version` in `Cargo.toml` and `Cargo.lock` (`cargo check`), and move `[Unreleased]` notes in `CHANGELOG.md` under `[X.Y.Z] - YYYY-MM-DD`.
