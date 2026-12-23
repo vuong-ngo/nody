@@ -38,3 +38,11 @@ fn invalid_utf8_preserves_error_source() {
     assert_eq!(err.to_string(), "file is not valid UTF-8: binary.md");
     assert!(err.source().is_some());
 }
+
+#[test]
+fn terminal_error_preserves_io_source() {
+    let io_err = std::io::Error::other("broken tty");
+    let err = AppError::Terminal { source: io_err };
+    assert_eq!(err.to_string(), "terminal I/O error: broken tty");
+    assert!(err.source().is_some());
+}

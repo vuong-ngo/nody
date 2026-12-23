@@ -13,3 +13,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - GitHub Issue templates, Pull Request template, and `CONTRIBUTING.md` guidelines.
 - Initial project documentation (`docs/README.md`, `docs/architecture.md`, `docs/development.md`, and `docs/decisions/`).
 - CLI argument parsing (`clap`), structured `AppError` (`thiserror`), UTF-8 file loader with BOM/CRLF normalization, and unit + CLI end-to-end tests.
+- Panic-safe RAII `TerminalSession` (`ratatui` + `crossterm`), minimal TUI shell with `q`/`Esc`/`Ctrl+C` exit, and headless `TestBackend` UI tests.

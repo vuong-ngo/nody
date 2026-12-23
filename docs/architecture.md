@@ -19,11 +19,13 @@ This is a **living document** describing the architecture, interface contracts, 
 ### Current Codebase
 ```text
 src/
-├── main.rs     # Thin binary entry point (CLI parse + exit codes)
-├── lib.rs      # Core library root (`run`, re-exports)
-├── cli.rs      # CLI argument definitions (`clap` derive)
-├── error.rs    # Structured `AppError` enum (`thiserror`)
-└── loader.rs   # UTF-8 file validation, BOM stripping, CRLF normalization
+├── main.rs       # Thin binary entry point (CLI parse, TTY check, exit codes)
+├── lib.rs        # Core library root (`execute`, `run`, `run_tui`, re-exports)
+├── cli.rs        # CLI argument definitions (`clap` derive)
+├── error.rs      # Structured `AppError` enum (`thiserror`)
+├── loader.rs     # UTF-8 file validation, BOM stripping, CRLF normalization
+├── terminal.rs   # RAII `TerminalSession` (`Drop`) + panic hook + quit keys
+└── ui.rs         # Stateless `ratatui` document viewport & status bar
 ```
 
 ### Next Planned Modules (`v0.1.0` MVP)
@@ -33,9 +35,7 @@ Modules below are introduced incrementally via focused pull requests as `v0.1.0`
 |---|---|
 | `src/action.rs` | Pure mapping from terminal `KeyEvent` to domain `Action` |
 | `src/app.rs` | Application state and pure `App::update(Action)` transitions |
-| `src/terminal.rs` | RAII `TerminalSession` (`Drop`) + panic hook for safe raw-mode teardown |
 | `src/markdown/mod.rs` | Pure `render(source: &str, width: u16) -> Document` over `pulldown-cmark` |
-| `src/ui/mod.rs` | Stateless `ratatui` rendering of the document viewport and status bar |
 
 ### Target Data Flow
 ```mermaid
