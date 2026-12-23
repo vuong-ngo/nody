@@ -1,8 +1,8 @@
 //! File: `src/main.rs`
 //! Description: Thin binary entry point for `nody`. Parses CLI arguments,
-//! invokes the core library runner, and maps errors to standard exit codes.
+//! selects TUI or plain output based on TTY detection, and maps exit codes.
 
-use std::io;
+use std::io::{self, IsTerminal};
 use std::process::ExitCode;
 
 use clap::Parser;
@@ -10,9 +10,11 @@ use nody::Cli;
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
-    let mut stdout = io::stdout().lock();
+    let stdout = io::stdout();
+    let is_tty = stdout.is_terminal();
+    let mut handle = stdout.lock();
 
-    if let Err(err) = nody::run(&cli, &mut stdout) {
+    if let Err(err) = nody::execute(&cli, &mut handle, is_tty) {
         eprintln!("error: {err}");
         return ExitCode::FAILURE;
     }
