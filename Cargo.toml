@@ -11,6 +11,8 @@ keywords = ["markdown", "terminal", "tui", "cli", "notes"]
 categories = ["command-line-utilities", "text-processing"]
 
 [dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+thiserror = "2.0.22"
 
 [lints.rust]
 unsafe_code = "forbid"
@@ -22,3 +24,8 @@ module_name_repetitions = "allow"
 must_use_candidate = "allow"
 missing_errors_doc = "allow"
 missing_panics_doc = "allow"
+
+[dev-dependencies]
+assert_cmd = "2.2.2"
+predicates = "3.1.4"
+tempfile = "3.27.0"

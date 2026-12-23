@@ -16,21 +16,21 @@ This is a **living document** describing the architecture, interface contracts, 
 
 ## 2. Current vs. Planned Module Layout
 
-### Current Codebase (Initial Stage)
+### Current Codebase
 ```text
 src/
-├── main.rs   # Thin binary entry point
-└── lib.rs    # Core library root (exposes testable APIs)
+├── main.rs     # Thin binary entry point (CLI parse + exit codes)
+├── lib.rs      # Core library root (`run`, re-exports)
+├── cli.rs      # CLI argument definitions (`clap` derive)
+├── error.rs    # Structured `AppError` enum (`thiserror`)
+└── loader.rs   # UTF-8 file validation, BOM stripping, CRLF normalization
 ```
 
-### Target Module Layout (`v0.1.0` MVP)
+### Next Planned Modules (`v0.1.0` MVP)
 Modules below are introduced incrementally via focused pull requests as `v0.1.0` features land:
 
 | Planned Module | Responsibility |
 |---|---|
-| `src/cli.rs` | CLI argument definitions (`clap` derive) |
-| `src/error.rs` | Structured `AppError` enum (`thiserror`) |
-| `src/loader.rs` | Validate regular readable UTF-8 file paths and load content |
 | `src/action.rs` | Pure mapping from terminal `KeyEvent` to domain `Action` |
 | `src/app.rs` | Application state and pure `App::update(Action)` transitions |
 | `src/terminal.rs` | RAII `TerminalSession` (`Drop`) + panic hook for safe raw-mode teardown |
@@ -108,7 +108,9 @@ Headings (`H1`–`H6`), paragraphs with Unicode-aware wrapping, bold/italic/stri
 
 ## 5. Testing Strategy
 
-1. **Unit tests (`src/*.rs`):** Scroll bounds, key-to-action mapping, loader validation, and Markdown block/inline builders.
+`src/` contains core production code only; test suites are separated cleanly under `tests/` by domain:
+
+1. **Module & API tests (`tests/app.rs`, `tests/error.rs`, `tests/loader.rs`, `tests/cli.rs`):** Exercise public library contracts, scroll bounds, key-to-action mapping, file validation errors, and Markdown builders.
 2. **Fixture tests (`tests/fixtures/*.md`):** Empty files, large files, Vietnamese/Unicode diacritics, wide characters/emoji, nested lists, and malformed Markdown.
-3. **TUI snapshot tests (`TestBackend` + `insta`):** Headless frame rendering across multiple terminal sizes (`80x24`, `40x12`) to prevent layout regressions.
-4. **CLI E2E tests (`assert_cmd` + `predicates`):** Real binary execution verifying `--help`, `--version`, `stderr` diagnostics, and exit codes.
+3. **TUI snapshot tests (`TestBackend` + `insta`):** Headless frame rendering across multiple terminal widths (`80x24`, `40x12`) to prevent layout regressions.
+4. **CLI E2E tests (`tests/cli.rs` via `assert_cmd` + `predicates`):** Real binary execution verifying `--help`, `--version`, `stderr` diagnostics, and exit codes.
