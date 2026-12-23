@@ -1,6 +1,5 @@
 # nody
 
-[![CI](https://github.com/vuong-ngo/nody/actions/workflows/ci.yml/badge.svg)](https://github.com/vuong-ngo/nody/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **nody** — *The Terminal Knowledge Base*. A lightweight, fast Markdown viewer and plain-text knowledge base built in Rust for terminal users.
