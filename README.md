@@ -1,6 +1,5 @@
 # nody
 
-[![CI](https://github.com/vuong-ngo/nody/actions/workflows/ci.yml/badge.svg)](https://github.com/vuong-ngo/nody/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **nody** — *The Terminal Knowledge Base*. A lightweight, fast Markdown viewer and plain-text knowledge base built in Rust for terminal users.
@@ -22,7 +21,11 @@ cargo test --locked --all-features
 cargo build --release --locked
 ```
 
-## Contributing & Changes
+## Documentation
+- [Documentation Index](docs/README.md)
+- [Architecture](docs/architecture.md)
+- [Development & Workflow Rules](docs/development.md)
+- [Architecture Decisions](docs/decisions/README.md)
 - [Contributing Guide](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 

@@ -11,3 +11,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Rust project foundation (`Cargo.toml` metadata and strict `[lints]`, `rust-toolchain.toml`, `rustfmt.toml`, `src/lib.rs` + `src/main.rs` split, and committed `Cargo.lock`).
 - Lean GitHub Actions CI/CD workflows (`.github/workflows/ci.yml` and `.github/workflows/release.yml`) and weekly Dependabot updates.
 - GitHub Issue templates, Pull Request template, and `CONTRIBUTING.md` guidelines.
+- Initial project documentation (`docs/README.md`, `docs/architecture.md`, `docs/development.md`, and `docs/decisions/`).
