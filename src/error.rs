@@ -59,4 +59,12 @@ pub enum AppError {
         #[source]
         source: io::Error,
     },
+
+    /// Terminal initialization, rendering, event reading, or cleanup failed.
+    #[error("terminal I/O error: {source}")]
+    Terminal {
+        /// Underlying terminal I/O error.
+        #[source]
+        source: io::Error,
+    },
 }
