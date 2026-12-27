@@ -15,3 +15,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CLI argument parsing (`clap`), structured `AppError` (`thiserror`), UTF-8 file loader with BOM/CRLF normalization, and unit + CLI end-to-end tests.
 - Panic-safe RAII `TerminalSession` (`ratatui` + `crossterm`), minimal TUI shell with `q`/`Esc`/`Ctrl+C` exit, and headless `TestBackend` UI tests.
 - Unidirectional `Action` / `App` state engine with Vim-style scrolling (`j`/`k`, `d`/`u`, `PageUp`/`PageDown`/`Space`, `g`/`G`), resize clamping, and progress status bar (`Line X/Y (Z%)`).
+- Pure CommonMark + GFM Markdown renderer (`pulldown-cmark` + `unicode-width`) supporting headings, emphasis, code blocks, nested lists, task lists, blockquotes, rules, links, and dynamic resize re-wrapping.
