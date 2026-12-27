@@ -24,8 +24,10 @@ src/
 ├── cli.rs        # CLI argument definitions (`clap` derive)
 ├── error.rs      # Structured `AppError` enum (`thiserror`)
 ├── loader.rs     # UTF-8 file validation, BOM stripping, CRLF normalization
-├── terminal.rs   # RAII `TerminalSession` (`Drop`) + panic hook + quit keys
-└── ui.rs         # Stateless `ratatui` document viewport & status bar
+├── action.rs     # Pure `Event`/`KeyEvent` to domain `Action` mapper
+├── app.rs        # Unidirectional `App` state, bounded scroll, resize clamping
+├── terminal.rs   # RAII `TerminalSession` (`Drop`) + panic hook + size query
+└── ui.rs         # Stateless `ratatui` scrollable viewport & status bar
 ```
 
 ### Next Planned Modules (`v0.1.0` MVP)
@@ -33,8 +35,6 @@ Modules below are introduced incrementally via focused pull requests as `v0.1.0`
 
 | Planned Module | Responsibility |
 |---|---|
-| `src/action.rs` | Pure mapping from terminal `KeyEvent` to domain `Action` |
-| `src/app.rs` | Application state and pure `App::update(Action)` transitions |
 | `src/markdown/mod.rs` | Pure `render(source: &str, width: u16) -> Document` over `pulldown-cmark` |
 
 ### Target Data Flow

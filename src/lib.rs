@@ -1,7 +1,9 @@
 //! File: `src/lib.rs`
-//! Description: Core library root for `nody` — exports public modules (`cli`,
-//! `error`, `loader`, `terminal`, `ui`) and orchestrates CLI/TUI execution.
+//! Description: Core library root for `nody` — exports public modules (`action`,
+//! `app`, `cli`, `error`, `loader`, `terminal`, `ui`) and orchestrates CLI/TUI execution.
 
+pub mod action;
+pub mod app;
 pub mod cli;
 pub mod error;
 pub mod loader;
@@ -10,8 +12,10 @@ pub mod ui;
 
 use std::io::Write;
 
-use crossterm::event::{self, Event};
+use crossterm::event;
 
+pub use action::Action;
+pub use app::App;
 pub use cli::Cli;
 pub use error::AppError;
 pub use loader::{LoadedFile, load_file};
@@ -45,18 +49,18 @@ pub fn execute(cli: &Cli, out: &mut impl Write, is_tty: bool) -> Result<(), AppE
     Ok(())
 }
 
-/// Runs the interactive TUI event loop for an already-loaded document.
+/// Runs the interactive TUI event loop (`Event -> Action -> App::update -> ui::draw`).
 pub fn run_tui(file: &LoadedFile) -> Result<(), AppError> {
     let mut session = TerminalSession::enter()?;
+    let (width, height) = session.size()?;
+    let mut app = App::new(file.clone(), width, height);
 
-    loop {
-        session.draw(|frame| ui::draw_document(frame, file))?;
+    while !app.should_quit() {
+        session.draw(|frame| ui::draw(frame, &app))?;
 
-        let event = event::read().map_err(|source| AppError::Terminal { source })?;
-        if let Event::Key(key) = event
-            && should_quit_on_key(key)
-        {
-            break;
+        let raw_event = event::read().map_err(|source| AppError::Terminal { source })?;
+        if let Some(action) = action::from_event(&raw_event) {
+            app.update(action);
         }
     }
 

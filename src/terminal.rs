@@ -6,7 +6,7 @@ use std::io::{self, Stdout};
 use std::panic;
 use std::sync::Once;
 
-use crossterm::event::{KeyCode, KeyEvent, KeyEventKind, KeyModifiers};
+use crossterm::event::KeyEvent;
 use crossterm::execute;
 use crossterm::terminal::{
     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
@@ -14,6 +14,7 @@ use crossterm::terminal::{
 use ratatui::backend::CrosstermBackend;
 use ratatui::{Frame, Terminal};
 
+use crate::action::{self, Action};
 use crate::error::AppError;
 
 static PANIC_HOOK_ONCE: Once = Once::new();
@@ -59,6 +60,15 @@ impl TerminalSession {
         })
     }
 
+    /// Returns the current terminal dimensions `(width, height)` in cells.
+    pub fn size(&self) -> Result<(u16, u16), AppError> {
+        let rect = self
+            .terminal
+            .size()
+            .map_err(|source| AppError::Terminal { source })?;
+        Ok((rect.width, rect.height))
+    }
+
     /// Draws a single frame using the provided stateless render closure.
     pub fn draw(&mut self, render: impl FnOnce(&mut Frame<'_>)) -> Result<(), AppError> {
         self.terminal
@@ -96,16 +106,7 @@ impl Drop for TerminalSession {
 
 /// Returns `true` when `key` represents an intentional quit command (`q`, `Esc`, or `Ctrl+C`).
 pub fn should_quit_on_key(key: KeyEvent) -> bool {
-    if key.kind != KeyEventKind::Press {
-        return false;
-    }
-
-    matches!(
-        (key.code, key.modifiers),
-        (KeyCode::Char('q'), KeyModifiers::NONE)
-            | (KeyCode::Esc, _)
-            | (KeyCode::Char('c'), KeyModifiers::CONTROL)
-    )
+    matches!(action::from_key_event(key), Some(Action::Quit))
 }
 
 fn install_panic_hook() {
