@@ -1,9 +1,10 @@
 //! File: `src/app.rs`
-//! Description: Unidirectional application state (`App`) managing viewport size,
-//! bounded scroll offsets, progress percentage, and pure `update(Action)` transitions.
+//! Description: Unidirectional application state (`App`) managing rendered Markdown
+//! lines, viewport size, bounded scroll offsets, progress percentage, and resize re-wrapping.
 
 use crate::action::Action;
 use crate::loader::LoadedFile;
+use crate::markdown::{self, Document};
 
 const STATUS_BAR_HEIGHT: u16 = 1;
 const BORDER_HORIZONTAL: u16 = 2;
@@ -23,7 +24,7 @@ pub fn viewport_dimensions(terminal_width: u16, terminal_height: u16) -> (usize,
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct App {
     file: LoadedFile,
-    total_lines: usize,
+    document: Document,
     scroll_offset: usize,
     viewport_width: usize,
     viewport_height: usize,
@@ -31,15 +32,16 @@ pub struct App {
 }
 
 impl App {
-    /// Creates a new viewer state initialized at the top of `file` for the given terminal size.
+    /// Creates a new viewer state with `file` rendered for the given terminal size.
     pub fn new(file: LoadedFile, terminal_width: u16, terminal_height: u16) -> Self {
-        let total_lines = file.content.lines().count();
         let (viewport_width, viewport_height) =
             viewport_dimensions(terminal_width, terminal_height);
+        let render_width = u16::try_from(viewport_width).unwrap_or(u16::MAX);
+        let document = markdown::render(&file.content, render_width);
 
         Self {
             file,
-            total_lines,
+            document,
             scroll_offset: 0,
             viewport_width,
             viewport_height,
@@ -52,9 +54,14 @@ impl App {
         &self.file
     }
 
-    /// Returns the total number of lines in the current document.
+    /// Returns the currently rendered Markdown [`Document`] wrapped to the viewport width.
+    pub fn document(&self) -> &Document {
+        &self.document
+    }
+
+    /// Returns the total number of rendered lines in the current document.
     pub fn total_lines(&self) -> usize {
-        self.total_lines
+        self.document.line_count()
     }
 
     /// Returns the zero-based top visible line offset (always clamped to `0..=max_scroll()`).
@@ -77,19 +84,19 @@ impl App {
         self.viewport_height
     }
 
-    /// Returns `true` once a [`Action::Quit`] transition has been processed.
+    /// Returns `true` once an [`Action::Quit`] transition has been processed.
     pub fn should_quit(&self) -> bool {
         self.should_quit
     }
 
     /// Returns the maximum valid scroll offset for the current document and viewport height.
     pub fn max_scroll(&self) -> usize {
-        self.total_lines.saturating_sub(self.viewport_height)
+        self.total_lines().saturating_sub(self.viewport_height)
     }
 
     /// Returns the 1-based line number shown at the top of the viewport (`0` for empty documents).
     pub fn current_line(&self) -> usize {
-        if self.total_lines == 0 {
+        if self.total_lines() == 0 {
             0
         } else {
             self.scroll_offset.saturating_add(1)
@@ -101,7 +108,7 @@ impl App {
     /// Empty documents report `0%`; non-empty documents that fit completely in the viewport
     /// report `100%`.
     pub fn scroll_percent(&self) -> u8 {
-        if self.total_lines == 0 {
+        if self.total_lines() == 0 {
             return 0;
         }
         let max_scroll = self.max_scroll();
@@ -125,8 +132,13 @@ impl App {
             Action::JumpBottom => self.scroll_offset = self.max_scroll(),
             Action::Resize { width, height } => {
                 let (viewport_width, viewport_height) = viewport_dimensions(width, height);
+                let width_changed = viewport_width != self.viewport_width;
                 self.viewport_width = viewport_width;
                 self.viewport_height = viewport_height;
+                if width_changed {
+                    let render_width = u16::try_from(viewport_width).unwrap_or(u16::MAX);
+                    self.document = markdown::render(&self.file.content, render_width);
+                }
                 self.clamp_scroll();
             }
             Action::Quit => self.should_quit = true,

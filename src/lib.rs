@@ -1,12 +1,13 @@
 //! File: `src/lib.rs`
 //! Description: Core library root for `nody` — exports public modules (`action`,
-//! `app`, `cli`, `error`, `loader`, `terminal`, `ui`) and orchestrates CLI/TUI execution.
+//! `app`, `cli`, `error`, `loader`, `markdown`, `terminal`, `ui`) and CLI/TUI runners.
 
 pub mod action;
 pub mod app;
 pub mod cli;
 pub mod error;
 pub mod loader;
+pub mod markdown;
 pub mod terminal;
 pub mod ui;
 
@@ -19,6 +20,7 @@ pub use app::App;
 pub use cli::Cli;
 pub use error::AppError;
 pub use loader::{LoadedFile, load_file};
+pub use markdown::Document;
 pub use terminal::{TerminalSession, should_quit_on_key};
 
 /// Returns the application banner with the current crate version.
