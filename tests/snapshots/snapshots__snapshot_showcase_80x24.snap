@@ -1,0 +1,28 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ showcase.md ─────────────────────────────────────────────────────────────────┐
+│# nody Showcase                                                               │
+│                                                                              │
+│A lightweight, fast, and keyboard-first terminal Markdown viewer with bloat   │
+│`zero-unsafe` Rust.                                                           │
+│                                                                              │
+│## Core Elements                                                              │
+│                                                                              │
+││ Simplicity is prerequisite for reliability.                                 │
+│                                                                              │
+││ │ Keep every invariant testable without a real TTY.                         │
+│                                                                              │
+│• Fast cold startup                                                           │
+│  ◦ Panic-safe RAII terminal guard                                            │
+│    ▪ Clean exit on `q`, `Esc`, and `Ctrl+C`                                  │
+│• Deterministic snapshot testing                                              │
+│                                                                              │
+│1. Load UTF-8 file                                                            │
+│2. Render styled lines                                                        │
+│3. Scroll smoothly                                                            │
+│                                                                              │
+│### Task List                                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+ showcase.md  |  Line 1/41 (0%)  |  j/k: scroll  g/G: top/end  q: quit

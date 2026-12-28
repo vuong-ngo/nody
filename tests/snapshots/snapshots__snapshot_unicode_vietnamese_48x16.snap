@@ -1,0 +1,20 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ unicode_vietnamese.md ───────────────────────┐
+│# Tài liệu Tiếng Việt & Unicode 🦀            │
+│                                              │
+│Ứng dụng nody hỗ trợ đầy đủ dấu tiếng Việt, ký│
+│tự rộng như 日本語テスト và biểu tượng 🚀✨   │
+│ngay trên terminal mà không bị vỡ khung hay   │
+│cắt giữa ký tự UTF-8.                         │
+│                                              │
+│## Danh sách kiểm thử độ rộng                 │
+│                                              │
+│• Dòng tiếng Việt có dấu rất dài cần tự động  │
+│  xuống dòng chính xác theo độ rộng hiển thị  │
+│  của cửa sổ terminal.                        │
+│• 混合テキスト: tiếng Việt kết hợp 日本語 và  │
+└──────────────────────────────────────────────┘
+ unicode_vietnamese.md  |  Line 1/20 (0%)  |  j/
