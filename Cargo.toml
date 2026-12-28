@@ -31,5 +31,6 @@ missing_panics_doc = "allow"
 
 [dev-dependencies]
 assert_cmd = "2.2.2"
+insta = "1.49.0"
 predicates = "3.1.4"
 tempfile = "3.27.0"
