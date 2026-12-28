@@ -1,0 +1,16 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ showcase.md ─────────────────────────┐
+│# nody Showcase                       │
+│                                      │
+│A lightweight, fast, and              │
+│keyboard-first terminal Markdown      │
+│viewer with bloat `zero-unsafe` Rust. │
+│                                      │
+│## Core Elements                      │
+│                                      │
+││ Simplicity is prerequisite for      │
+└──────────────────────────────────────┘
+ showcase.md  |  Line 1/47 (0%)  |  j/k:

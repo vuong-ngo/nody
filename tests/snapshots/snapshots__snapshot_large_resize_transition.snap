@@ -1,0 +1,18 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ large.md ──────────────────────────────────────┐
+│  and bottom clamping                           │
+│• Extended entry 06 for testing page navigation │
+│  and bottom clamping                           │
+│• Extended entry 07 for testing page navigation │
+│  and bottom clamping                           │
+│• Extended entry 08 for testing page navigation │
+│  and bottom clamping                           │
+│• Extended entry 09 for testing page navigation │
+│  and bottom clamping                           │
+│• Extended entry 10 for testing page navigation │
+│  and bottom clamping                           │
+└────────────────────────────────────────────────┘
+ large.md  |  Line 80/138 (62%)  |  j/k: scroll  g

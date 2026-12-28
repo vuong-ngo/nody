@@ -16,3 +16,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Panic-safe RAII `TerminalSession` (`ratatui` + `crossterm`), minimal TUI shell with `q`/`Esc`/`Ctrl+C` exit, and headless `TestBackend` UI tests.
 - Unidirectional `Action` / `App` state engine with Vim-style scrolling (`j`/`k`, `d`/`u`, `PageUp`/`PageDown`/`Space`, `g`/`G`), resize clamping, and progress status bar (`Line X/Y (Z%)`).
 - Pure CommonMark + GFM Markdown renderer (`pulldown-cmark` + `unicode-width`) supporting headings, emphasis, code blocks, nested lists, task lists, blockquotes, rules, links, and dynamic resize re-wrapping.
+- Edge-case Markdown fixture suite (`tests/fixtures/*.md`), invariant tests (`tests/fixtures.rs`), and deterministic headless TUI snapshot tests (`tests/snapshots.rs` via `insta`).

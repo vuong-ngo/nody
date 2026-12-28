@@ -106,7 +106,7 @@ Headings (`H1`–`H6`), paragraphs with Unicode-aware wrapping, bold/italic/stri
 
 `src/` contains core production code only; test suites are separated cleanly under `tests/` by domain:
 
-1. **Module & API tests (`tests/app.rs`, `tests/error.rs`, `tests/loader.rs`, `tests/cli.rs`):** Exercise public library contracts, scroll bounds, key-to-action mapping, file validation errors, and Markdown builders.
-2. **Fixture tests (`tests/fixtures/*.md`):** Empty files, large files, Vietnamese/Unicode diacritics, wide characters/emoji, nested lists, and malformed Markdown.
-3. **TUI snapshot tests (`TestBackend` + `insta`):** Headless frame rendering across multiple terminal widths (`80x24`, `40x12`) to prevent layout regressions.
-4. **CLI E2E tests (`tests/cli.rs` via `assert_cmd` + `predicates`):** Real binary execution verifying `--help`, `--version`, `stderr` diagnostics, and exit codes.
+1. **Module & API tests (`tests/app.rs`, `tests/action.rs`, `tests/error.rs`, `tests/loader.rs`, `tests/terminal.rs`, `tests/markdown.rs`, `tests/ui.rs`):** Exercise public library contracts, scroll bounds, key-to-action mapping, file validation errors, and Markdown rendering.
+2. **Fixture & invariant tests (`tests/fixtures/*.md`, `tests/fixtures.rs`):** Empty files, large documents, Vietnamese/Unicode diacritics, wide characters/emoji, deeply nested lists, and malformed Markdown across terminal widths.
+3. **TUI snapshot tests (`tests/snapshots.rs` via `TestBackend` + `insta`):** Deterministic headless frame snapshots under `tests/snapshots/` across multiple terminal sizes (`80x24`, `40x12`, `48x16`, `60x18`) and resize/scroll transitions.
+4. **CLI E2E tests (`tests/cli.rs`, `tests/fixtures.rs` via `assert_cmd` + `predicates`):** Real binary execution verifying `--help`, `--version`, `stderr` diagnostics, fixture output, and exit codes.

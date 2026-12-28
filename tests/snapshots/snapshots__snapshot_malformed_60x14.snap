@@ -1,0 +1,18 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ malformed.md ────────────────────────────────────────────┐
+│# Unclosed **bold and *italic and ~~strike and `inline    │
+│  code                                                    │
+│                                                          │
+│Paragraph with broken [link label]( and stray asterisks   │
+│and ___underscores.                                       │
+│                                                          │
+││ Unclosed quote with **bold                              │
+│                                                          │
+││ │ Deeper quote with `unclosed code                      │
+│                                                          │
+│• List item 1                                             │
+└──────────────────────────────────────────────────────────┘
+ malformed.md  |  Line 1/16 (0%)  |  j/k: scroll  g/G: top/e

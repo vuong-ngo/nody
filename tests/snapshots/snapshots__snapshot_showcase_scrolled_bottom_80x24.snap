@@ -1,0 +1,28 @@
+---
+source: tests/snapshots.rs
+expression: frame
+---
+┌ showcase.md ─────────────────────────────────────────────────────────────────┐
+│### Task List                                                                 │
+│                                                                              │
+│[x] CLI parsing and error handling                                            │
+│[x] Panic-safe TUI shell                                                      │
+│[x] Vim-style viewport scrolling                                              │
+│[ ] Syntax highlighting (`v0.2.0`)                                            │
+│                                                                              │
+│──────────────────────────────────────────────────────────────────────────────│
+│                                                                              │
+│#### Code Example                                                             │
+│                                                                              │
+│  [rust]                                                                      │
+│  │ fn main() {                                                               │
+│  │     println!("Hello from nody!");                                         │
+│  │ }                                                                         │
+│                                                                              │
+│##### Links                                                                   │
+│                                                                              │
+│Read more at Rust (https://www.rust-lang.org) or visit https://example.com.   │
+│                                                                              │
+│###### End of Showcase                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+ showcase.md  |  Line 21/41 (100%)  |  j/k: scroll  g/G: top/end  q: quit
