@@ -1,6 +1,6 @@
 //! File: `tests/ui.rs`
 //! Description: Headless `ratatui::backend::TestBackend` rendering tests for
-//! `nody::ui::draw` verifying viewport scrolling, status bar progress, and small terminals.
+//! `nody::ui::draw` verifying Markdown styling, scrolling, status bar, and small terminals.
 
 use std::path::PathBuf;
 
@@ -30,11 +30,11 @@ fn buffer_to_string(buffer: &ratatui::buffer::Buffer, width: u16, height: u16) -
 }
 
 #[test]
-fn renders_title_content_and_status_bar() {
+fn renders_markdown_heading_content_and_status_bar() {
     let file = LoadedFile {
         path: PathBuf::from("README.md"),
         display_name: "README.md".to_owned(),
-        content: "# Hello nody\n\nTiếng Việt hoạt động tốt.\n".to_owned(),
+        content: "# Hello nody\n\nTiếng Việt **hoạt động** tốt.\n".to_owned(),
     };
 
     let app = App::new(file, 80, 10);
@@ -42,6 +42,7 @@ fn renders_title_content_and_status_bar() {
     assert!(screen.contains("README.md"));
     assert!(screen.contains("# Hello nody"));
     assert!(screen.contains("Tiếng Việt hoạt động tốt."));
+    assert!(!screen.contains("**hoạt động**"));
     assert!(screen.contains("Line 1/3 (100%)"));
     assert!(screen.contains("j/k: scroll  g/G: top/end  q: quit"));
 }
@@ -49,7 +50,7 @@ fn renders_title_content_and_status_bar() {
 #[test]
 fn renders_scrolled_lines_and_updates_status_percentage() {
     let content = (1..=20)
-        .map(|i| format!("Row number {i:02}"))
+        .map(|i| format!("- Row number {i:02}"))
         .collect::<Vec<_>>()
         .join("\n");
     let file = LoadedFile {
@@ -61,15 +62,15 @@ fn renders_scrolled_lines_and_updates_status_percentage() {
     // Terminal height 8 -> inner viewport height 5 (rows 0..5 visible initially).
     let mut app = App::new(file, 80, 8);
     let top_screen = render_app_to_text(&app, 80, 8);
-    assert!(top_screen.contains("Row number 01"));
-    assert!(!top_screen.contains("Row number 20"));
+    assert!(top_screen.contains("• Row number 01"));
+    assert!(!top_screen.contains("• Row number 20"));
     assert!(top_screen.contains("Line 1/20 (0%)"));
 
     app.update(Action::JumpBottom);
     let bottom_screen = render_app_to_text(&app, 80, 8);
-    assert!(!bottom_screen.contains("Row number 01"));
-    assert!(bottom_screen.contains("Row number 16"));
-    assert!(bottom_screen.contains("Row number 20"));
+    assert!(!bottom_screen.contains("• Row number 01"));
+    assert!(bottom_screen.contains("• Row number 16"));
+    assert!(bottom_screen.contains("• Row number 20"));
     assert!(bottom_screen.contains("Line 16/20 (100%)"));
 }
 

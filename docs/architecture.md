@@ -16,26 +16,22 @@ This is a **living document** describing the architecture, interface contracts, 
 
 ## 2. Current vs. Planned Module Layout
 
-### Current Codebase
+### Current Codebase (`v0.1.0` Core Complete)
 ```text
 src/
-├── main.rs       # Thin binary entry point (CLI parse, TTY check, exit codes)
-├── lib.rs        # Core library root (`execute`, `run`, `run_tui`, re-exports)
-├── cli.rs        # CLI argument definitions (`clap` derive)
-├── error.rs      # Structured `AppError` enum (`thiserror`)
-├── loader.rs     # UTF-8 file validation, BOM stripping, CRLF normalization
-├── action.rs     # Pure `Event`/`KeyEvent` to domain `Action` mapper
-├── app.rs        # Unidirectional `App` state, bounded scroll, resize clamping
-├── terminal.rs   # RAII `TerminalSession` (`Drop`) + panic hook + size query
-└── ui.rs         # Stateless `ratatui` scrollable viewport & status bar
+├── main.rs              # Thin binary entry point (CLI parse, TTY check, exit codes)
+├── lib.rs               # Core library root (`execute`, `run`, `run_tui`, re-exports)
+├── cli.rs               # CLI argument definitions (`clap` derive)
+├── error.rs             # Structured `AppError` enum (`thiserror`)
+├── loader.rs            # UTF-8 file validation, BOM stripping, CRLF normalization
+├── action.rs            # Pure `Event`/`KeyEvent` to domain `Action` mapper
+├── app.rs               # Unidirectional `App` state, bounded scroll, resize re-wrap
+├── terminal.rs          # RAII `TerminalSession` (`Drop`) + panic hook + size query
+├── ui.rs                # Stateless `ratatui` scrollable styled viewport & status bar
+└── markdown/
+    ├── mod.rs           # Pure CommonMark + GFM renderer (`pulldown-cmark`)
+    └── wrap.rs          # Unicode-width-aware styled span wrapper (`unicode-width`)
 ```
-
-### Next Planned Modules (`v0.1.0` MVP)
-Modules below are introduced incrementally via focused pull requests as `v0.1.0` features land:
-
-| Planned Module | Responsibility |
-|---|---|
-| `src/markdown/mod.rs` | Pure `render(source: &str, width: u16) -> Document` over `pulldown-cmark` |
 
 ### Target Data Flow
 ```mermaid
